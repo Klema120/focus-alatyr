@@ -1,0 +1,293 @@
+:root {
+  --bg: #fffaf0;
+  --alt: #fffdf8;
+  --surface: #f9eed5;
+  --fg: #231f1a;
+  --muted: #645b50;
+  --fire: #f7921e;
+  --textAccent: #984a05;
+  --line: #dfd5c0;
+  --bad: #ae3926;
+  --ok: #386740;
+  color-scheme: light;
+}
+body {
+  background: var(--bg) !important;
+  color: var(--fg) !important;
+}
+::selection {
+  background: #ffd28c;
+}
+.logo img {
+  width: 1.48em;
+  height: 1.48em;
+  filter: drop-shadow(0 2px 4px #82430926);
+}
+.top {
+  border-color: #e4dbc9;
+}
+.outline,
+.icon,
+.down b {
+  border-color: #9b907d;
+}
+.primary:hover {
+  background: #ffab3e;
+}
+.outline:hover,
+.icon:hover {
+  background: #30281e;
+  color: white;
+}
+.dark:hover {
+  color: #191816;
+}
+.simple:hover,
+footer a:hover,
+.top nav a:hover,
+.mode:hover,
+.down:hover,
+.result button,
+.tasks button[aria-pressed="true"],
+.crumbs a:hover,
+.bar .keep,
+.desk button:not(:disabled):hover {
+  color: var(--textAccent);
+}
+.eyebrow,
+.dial,
+.mode,
+.viewfinder {
+  color: #544a40;
+}
+.lead p,
+.end,
+.feedback,
+.erase,
+.fields label {
+  color: #62584a;
+}
+.eyebrow span,
+.sectionName span,
+.light .sectionName span,
+.steps li span {
+  color: var(--textAccent);
+}
+.capture {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse 48% 75% at 77% 36%,
+    #ffe5ae80,
+    transparent
+  );
+  overflow: clip;
+}
+.capture:after {
+  content: "";
+  display: block;
+  height: 44svh;
+}
+.hero {
+  position: sticky;
+  top: 0;
+  --travel: 0;
+  --paper: 0;
+  --shot: 0;
+  --exposure: 0;
+}
+.frame {
+  min-height: min(41vw, 869px);
+}
+.optic:before {
+  display: none;
+}
+.cameraRig {
+  position: absolute;
+  width: 115%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateY(calc(var(--travel) * -6%))
+    scale(calc(1 - var(--travel) * 0.21)) rotate(calc(var(--travel) * 4deg));
+  transform-origin: 65% 36%;
+}
+.cameraRig .scene {
+  width: 100%;
+  min-width: 0;
+  filter: drop-shadow(0 2vw 1.45vw #43280c29)
+    drop-shadow(0 0.3vw 0.45vw #371b061a)
+    brightness(calc(1 + var(--shot) * 0.36));
+}
+.cameraRig:after {
+  content: "";
+  background: #fffdf1;
+  position: absolute;
+  inset: 25% 21% 21% 32%;
+  border-radius: 50%;
+  opacity: calc(0.86 * var(--shot));
+  z-index: 3;
+  filter: blur(25px);
+}
+.corners {
+  width: 110%;
+  min-width: 0;
+  aspect-ratio: 1.23;
+  opacity: 0.85;
+}
+.corners i {
+  border-color: #95866e;
+}
+.shotPrint {
+  position: absolute;
+  z-index: 2;
+  width: 63%;
+  top: 50%;
+  left: 50%;
+  padding: 2.6% 2.6% 1.75%;
+  background: white;
+  box-shadow: 0 1vw 2vw #2e1d0b4a;
+  transform: translate(-50%, -50%)
+    translate(calc(-38% * var(--travel)), calc(40% * var(--travel)))
+    rotate(calc(-13deg * var(--travel)))
+    scale(calc(0.44 + 0.56 * var(--travel)));
+  opacity: var(--paper);
+  pointer-events: none;
+}
+.shotPrint img {
+  filter: contrast(var(--exposure))
+    brightness(calc(1.6 - var(--exposure) * 0.6));
+}
+.shotPrint span {
+  display: block;
+  text-align: right;
+  margin-top: 3%;
+  text-transform: uppercase;
+  font-size: clamp(8px, 0.75vw, 15px);
+  letter-spacing: 0.15em;
+}
+.dial svg {
+  color: #b65708;
+}
+.ticks {
+  background:
+    linear-gradient(90deg, #908575 1px, transparent 1px) left center / 2.5% 7px
+      repeat-x,
+    linear-gradient(90deg, #756554 1px, transparent 1px) left center / 12.5%
+      15px repeat-x;
+}
+.down i {
+  background: linear-gradient(to right, #dc6a08 15%, #b5aa98 15%);
+}
+.directions a:hover,
+.gift,
+footer {
+  background: #f9efd9;
+}
+.light {
+  background: #fff1cf;
+  color: var(--fg);
+}
+.chapter {
+  overflow: clip;
+  overflow-clip-margin: 0;
+}
+.gift .swatch button {
+  border: 1px solid #b2a99e;
+}
+.swatch [aria-pressed="true"] {
+  outline-color: #514530;
+}
+.compare b {
+  color: white;
+}
+.end,
+.summary,
+.lineItem,
+.desk,
+.bar {
+  border-color: #d9cbb5;
+}
+input:not([type="range"], [type="checkbox"], [type="color"]),
+textarea,
+select:not(.mode select),
+.filters button,
+.segments button {
+  border-color: #ae9f86;
+}
+input::placeholder,
+textarea::placeholder,
+.unavailable span {
+  color: #766553;
+}
+.filters button:hover,
+.segments button:hover {
+  border-color: #6f5f4d;
+}
+.error {
+  color: var(--bad);
+}
+.workspace {
+  background-color: #ede4d2;
+  background-image: radial-gradient(#cfc2ac 1px, transparent 1px);
+}
+.desk .segments [aria-pressed="true"]:hover {
+  color: white;
+}
+@media (min-width: 761px) and (min-aspect-ratio: 17/10) {
+  .lead {
+    padding-block: 25px;
+  }
+  .frame {
+    min-height: min(40.5vw, 900px);
+  }
+  .viewfinder {
+    padding-block: 12px clamp(14px, 2.3vw, 40px);
+  }
+  .cameraRig {
+    width: 111%;
+  }
+  .corners {
+    aspect-ratio: 1.31;
+  }
+}
+@media (max-width: 760px) {
+  .capture:after {
+    height: 33svh;
+  }
+  .optic {
+    aspect-ratio: 1.28;
+    width: min(100%, 50svh);
+    margin-block: 24px;
+  }
+  .corners {
+    width: 100%;
+    aspect-ratio: 1.24;
+  }
+  .cameraRig {
+    width: 104%;
+  }
+  .lead .actions,
+  .lead p {
+    position: relative;
+    z-index: 2;
+  }
+  .shotPrint {
+    width: 50%;
+    transform: translate(-50%, -50%)
+      translate(calc(-35% * var(--travel)), calc(33% * var(--travel)))
+      rotate(calc(-11deg * var(--travel)))
+      scale(calc(0.5 + 0.5 * var(--travel)));
+  }
+  .directions span {
+    color: #35291f;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .capture:after {
+    height: 0;
+  }
+  .hero {
+    position: relative;
+  }
+}

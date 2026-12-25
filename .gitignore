@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.blend1
+*.log
+playwright-report/
+test-results/
+.env*
+.vite/
+.DS_Store
+*.local
+.ssr/
