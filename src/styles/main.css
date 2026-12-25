@@ -169,7 +169,7 @@ p {
 }
 .dark {
   background: #161616;
-  color: var(--fg);
+  color: #fffaf0;
 }
 .icon,
 .down b {

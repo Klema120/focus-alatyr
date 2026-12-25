@@ -291,3 +291,23 @@ textarea::placeholder,
     position: relative;
   }
 }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-mode="Lite"]
+      .chapter
+      :is(.develop, .pile, .identity, .samples, .directions, .contacts .scene) {
+      animation: drift linear both !important;
+      animation-timeline: view() !important;
+      animation-range: entry 0% exit 100% !important;
+    }
+    @keyframes drift {
+      from {
+        translate: 0 28px;
+      }
+      to {
+        translate: 0 -24px;
+      }
+    }
+  }
+}

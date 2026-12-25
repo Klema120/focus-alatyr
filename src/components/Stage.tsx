@@ -18,8 +18,14 @@ function Product({
   lost,
   onReady,
 }: Props) {
-  const { gl, scene } = useThree(),
+  const { gl, scene, invalidate } = useThree(),
     ref = useRef<T.Group | null>(null);
+  const activeUntil = useRef(0);
+  const wake = () => {
+    activeUntil.current = performance.now() + 850;
+    invalidate();
+  };
+  useEffect(wake, [aperture, hot]);
   const start = useRef(0),
     f = useRef(1),
     motion = useRef({ x: 0, y: 0, scroll: 0 });
@@ -40,11 +46,13 @@ function Product({
         e.pointerType === "touch"
       )
         return;
+      wake();
       motion.current.x = (e.clientX / window.innerWidth - 0.5) * 0.23;
       motion.current.y = (e.clientY / window.innerHeight - 0.5) * 0.17;
     };
     const scroll = () => {
       if (!outer) return;
+      wake();
       const box = outer.getBoundingClientRect();
       motion.current.scroll = closing
         ? Math.min(1, Math.max(0, (window.innerHeight - box.top) / box.height))
@@ -85,6 +93,7 @@ function Product({
           scene.remove(product.group);
           product.dispose();
         };
+        wake();
         ready(true);
         onReady?.(gl.domElement);
       })
@@ -101,6 +110,7 @@ function Product({
   useFrame((_, dt) => {
     const g = ref.current;
     if (!g) return;
+    if (performance.now() < activeUntil.current) invalidate();
     const p = motion.current,
       s = Math.min(0.12, dt) * 7,
       t = (performance.now() - start.current) / 1000;
@@ -111,7 +121,9 @@ function Product({
           T.MeshStandardMaterial
         >
       ).material;
-      m.color.lerp(new T.Color(hot ? 0xffffff : 0x151515), s);
+      const target = hot ? 1 : 0.0075;
+      m.color.lerp(new T.Color(target, target, target), s);
+      if (Math.abs(m.color.r - target) > 0.002) invalidate();
     }
     if (editor) return;
     if (name === "camera") {
@@ -140,6 +152,7 @@ export default function Stage(props: Props) {
   const mode = useShop((s) => s.mode);
   return (
     <Canvas
+      frameloop={props.name === "lens" && mode === "High" ? "always" : "demand"}
       flat
       camera={{ position: [0, 0, 5.6], fov: 28, far: 40 }}
       dpr={mode === "High" ? [1, 1.65] : 1}

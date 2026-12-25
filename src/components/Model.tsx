@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { asset } from "../data/salon";
-import { useShop } from "../store/state";
+import { read, useShop } from "../store/state";
 const Stage = lazy(() => import("./Stage"));
 export type ModelProps = {
   name: string;
@@ -51,13 +51,27 @@ export default function Model(props: ModelProps) {
       ([entry]) => {
         if (entry.isIntersecting && capable === undefined) {
           try {
-            const check = document.createElement("canvas").getContext("webgl2");
-            capable = !!check;
+            const manual = !!read("focus.mode");
+            const check = document
+              .createElement("canvas")
+              .getContext("webgl2", { failIfMajorPerformanceCaveat: !manual });
+            const ext = check?.getExtension("WEBGL_debug_renderer_info");
+            const software = !!(
+              check &&
+              ext &&
+              /SwiftShader|llvmpipe|software rasterizer/i.test(
+                check.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+              )
+            );
+            capable = !!check && (manual || !software);
             check?.getExtension("WEBGL_lose_context")?.loseContext();
           } catch {
             capable = false;
           }
-          if (!capable) change("Lite", false);
+          if (!capable) {
+            capable = undefined;
+            change("Lite", false);
+          }
         }
         set(entry.isIntersecting && !!capable);
         if (!entry.isIntersecting) show(false);
